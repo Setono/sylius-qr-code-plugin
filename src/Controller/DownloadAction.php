@@ -102,7 +102,7 @@ final class DownloadAction
         return hash('xxh128', sprintf(
             '%d|%s|%s|%s',
             $id,
-            null === $updatedAt ? '' : $updatedAt->format(\DateTimeInterface::ATOM),
+            $updatedAt?->format(\DateTimeInterface::ATOM) ?? '',
             $format,
             (string) $channel->getCode(),
         ));
